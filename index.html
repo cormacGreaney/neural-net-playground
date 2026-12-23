@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural net playground</title>
+<meta name="description" content="Drop points of land and sea on a chart and watch a small neural network learn the coastline.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="chart">
+  <canvas id="chart" role="img" aria-label="Chart of the land and sea the network has learned so far"></canvas>
+  <p id="viewing" hidden><span></span> <button id="back">Back to the whole network</button></p>
+</div>
+
+<main>
+  <header>
+    <h1>Neural net playground</h1>
+    <p>Each mark on the chart is a spot of land or sea. A small neural network, running in your browser, is using them to work out where the coast is.</p>
+    <p class="by">Built by <a href="https://cormacgreaney.com">Cormac Greaney</a>, code on <a href="https://github.com/cormacGreaney/neural-net-playground">GitHub</a></p>
+  </header>
+
+  <section class="training">
+    <div class="row">
+      <button id="run" class="main">Pause</button>
+      <button id="reset">Start again</button>
+      <span id="passes"></span>
+    </div>
+    <dl>
+      <div><dt>Right on marks it learns from</dt><dd id="seen"></dd></div>
+      <div><dt>Right on marks it has never seen</dt><dd id="unseen"></dd></div>
+    </dl>
+    <canvas id="loss" role="img" aria-label="How wrong the network has been over time"></canvas>
+    <p id="verdict" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Draw on the chart</h2>
+    <fieldset id="tools"><legend>Click or drag on the chart to add</legend></fieldset>
+    <ul class="key">
+      <li><i class="land"></i>Land</li>
+      <li><i class="sea"></i>Sea</li>
+      <li><i class="test"></i>Dotted: kept as a test</li>
+      <li><i class="wrong"></i>Ringed: got it wrong</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Pick an island</h2>
+    <form id="letterform">
+      <label for="letter">Your initial</label>
+      <input id="letter" maxlength="1" autocomplete="off" spellcheck="false" value="C">
+      <button>Chart it</button>
+    </form>
+    <div class="row" id="shapes">
+      <button data-shape="atoll">Atoll</button>
+      <button data-shape="islands">Four islands</button>
+      <button data-shape="spiral">Spiral (hard)</button>
+      <button data-shape="">Empty chart</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Look inside</h2>
+    <p>Every square is one neuron, showing the part of the chart it responds to. Early ones only manage straight lines. Later ones combine those into curves. Click one to see it full size.</p>
+    <canvas id="net" tabindex="0" role="img" aria-label="Diagram of the network. Use the arrow keys to look at each neuron and Escape to go back."></canvas>
+  </section>
+
+  <section>
+    <h2>Change the network</h2>
+    <div class="sliders">
+      <label for="layers">Layers</label><input id="layers" type="range" autocomplete="off" min="1" max="4" value="3"><output></output>
+      <label for="neurons">Neurons in each</label><input id="neurons" type="range" autocomplete="off" min="1" max="12" value="8"><output></output>
+      <label for="rate">Learning rate</label><input id="rate" type="range" autocomplete="off" min="0" max="5" value="2"><output></output>
+      <label for="mistakes">Mislabelled marks</label><input id="mistakes" type="range" autocomplete="off" min="0" max="30" step="5" value="0"><output></output>
+      <label for="speed">Speed</label><input id="speed" type="range" autocomplete="off" min="1" max="5" value="3"><output></output>
+    </div>
+    <fieldset id="activation"><legend>Neuron type</legend></fieldset>
+    <button id="defaults">Reset to default</button>
+  </section>
+
+  <section>
+    <h2>Things to try</h2>
+    <ul class="try">
+      <li>Drop to one layer with two neurons. It can't bend the coast enough to fit.</li>
+      <li>Mislabel 20% of the marks. Give it 12 neurons and some time, and it starts drawing tiny islands around the mistakes, and the score on unseen marks drops.</li>
+      <li>Push the learning rate right up and watch it overshoot.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="network.js"></script>
+<script src="islands.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
